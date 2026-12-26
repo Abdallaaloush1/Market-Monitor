@@ -82,7 +82,7 @@ def analyze(sym, cs):
         signals.append(('ترند بدري', 8, f'ترييحة عند EMA20 {e20:.2f} وفوق EMA50 {e50:.2f}، RSI برد {r:.0f}'))
     # تجميع: فوليوم بيزيد والسعر لسه تحت قمة 60 جلسة ومش ممتد
     vol5 = sum(vols[-5:]) / 5; vol20 = sum(vols[-25:-5]) / 20
-    if vol20 and vol5 / vol20 >= 1.6 and price < hi60 and (closes[-1] / closes[-6] - 1) * 100 <= 6 and r <= 65:
+    if vol20 and vol5 / vol20 >= 1.6 and price < hi60 and price >= hi60 * 0.85 and (closes[-1] / closes[-6] - 1) * 100 <= 6 and 35 <= r <= 65:
         signals.append(('تجميع', 7, f'فوليوم 5 جلسات {vol5/vol20:.1f}x والسعر لسه تحت قمة 60 جلسة {hi60:.2f}، RSI {r:.0f}'))
     if not signals: return None
     name, score, why = max(signals, key=lambda x: x[1])
