@@ -1,1 +1,24 @@
+name: EGX Market Monitor
 
+on:
+  workflow_dispatch:
+  schedule:
+    # الأحد-الخميس 12:45 UTC = 14:45 القاهرة، بعد إغلاق الجلسة
+    - cron: '45 12 * * 0-4'
+
+jobs:
+  run-monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install requests
+        run: pip install requests
+      - name: Run monitor
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+        run: python main.py
